@@ -210,6 +210,7 @@ education:
     school: Wentworth Institute of Technology
     location: Boston, MA
     degree: Bachelor of Science in Computer Science
+    minor: Computer Networking
     dates: Expected Graduation 08/2028
     tags: [tech, software]
     status: current
