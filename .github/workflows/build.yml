@@ -42,7 +42,9 @@ jobs:
         run: make
       - name: Convert PDF to JPEG
         run: |
-          convert-im6.q16 -density 300 ${{ env.DIR }}/${{ env.FILE }}.pdf[0] -quality 90 -flatten jaspermayone-cv.jpeg
+          find_im() { command -v magick || command -v convert-im6.q16 || command -v convert; }
+          IM=$(find_im) || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ghostscript && IM=$(find_im); }
+          "$IM" -density 300 ${{ env.DIR }}/${{ env.FILE }}.pdf[0] -quality 90 -flatten jaspermayone-cv.jpeg
       - name: Prepare deployment
         run: |
           mkdir -p _site
